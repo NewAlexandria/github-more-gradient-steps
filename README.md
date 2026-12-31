@@ -41,25 +41,37 @@ The Chrome and Firefox plugin uses the same settings in its popup.
 
 ## Chrome and Firefox plugin
 
-```bash
-npm install
-npm run build
-```
+Download the packages from the [latest GitHub release](https://github.com/NewAlexandria/github-more-gradient-steps/releases/latest).
 
 **Chrome / Chromium**
 
-1. Open `chrome://extensions`.
-2. Enable Developer mode.
-3. Load unpacked, and select `dist/extension`.
+1. Download `github-more-gradient-steps-chrome-0.1.0.zip` and unzip it.
+2. Open `chrome://extensions`.
+3. Enable Developer mode.
+4. Load unpacked, and select the unzipped folder. That folder contains `manifest.json`.
 
 **Firefox**
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Load Temporary Add-on, and select `dist/extension/manifest.json`.
+1. Download `github-more-gradient-steps-firefox-0.1.0.xpi`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Load Temporary Add-on, and select the `.xpi` file.
+
+The Firefox package is unsigned. Release Firefox can load it temporarily. A permanent install needs a signed add-on, and this release does not include one.
+
+To build the packages from source:
+
+```bash
+npm install
+npm run package
+```
+
+That writes the Chrome zip and Firefox xpi under `dist/`. `npm run build` still writes an unpacked extension to `dist/extension`.
 
 Open the plugin popup to set the step count, scale, preset, and spectrum. Settings sync through the browser.
 
 Do not run the userscript and the plugin together.
+
+Release steps are in [RELEASING.md](RELEASING.md).
 
 ## Settings
 
@@ -87,6 +99,7 @@ Count-based shading with five colors: [albertyw/github-contributions-shade](http
 npm install
 npm test
 npm run build
+npm run package
 ```
 
 `fixtures/calendar.html` mirrors the live GitHub calendar: `td.ContributionCalendar-day` cells and separate `<tool-tip>` counts. GitHub does not put `data-count` on the cells. After a build, `demo/fixture.html` loads the userscript against that calendar shape.
