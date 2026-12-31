@@ -2,7 +2,7 @@ export type ScaleMode = 'log' | 'linear' | 'quantile'
 
 export const MIN_STEPS = 2
 export const MAX_STEPS = 32
-export const DEFAULT_STEPS = 8
+export const DEFAULT_STEPS = 6
 
 export function clampSteps(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_STEPS

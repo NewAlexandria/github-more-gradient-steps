@@ -1,8 +1,10 @@
 # More gradient steps for the GitHub contribution graph
 
+![More gradient steps icon: a prism splitting light into rising spectrum bars](icons/icon-128.png)
+
 GitHub still paints the contribution calendar with **five colors**. In the age of AI, a single day can land **400+ commits**. GitHub’s top shade then swallows the rest of the year: ordinary busy days and outlier days look the same, and most of the calendar collapses into one or two greens.
 
-**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **eight contribution colors** plus the empty-day color. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen.
+**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **six contribution colors** plus the empty-day color, on a log scale. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen.
 
 This changes the graph you see. Other people still see GitHub’s five-color calendar unless they install the script or plugin.
 
@@ -12,7 +14,7 @@ These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s
 
 ![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
 
-More gradient steps redraws the same calendar with eight contribution colors. The legend grows to match, so ordinary busy days and outlier days land on different shades.
+The screenshots below show eight contribution colors. A fresh install starts at six, on the log scale. The legend grows to match the step count, so ordinary busy days and outlier days land on different shades.
 
 ![NewAlexandria’s profile after the calendar is recolored with eight gradient steps](docs/newalexandria-eight-gradient-steps.png)
 
@@ -77,7 +79,7 @@ Release steps are in [RELEASING.md](RELEASING.md).
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Steps | 8 | Contribution colors, not counting empty days. Range 2–32. |
+| Steps | 6 | Contribution colors, not counting empty days. Range 2–32. |
 | Scale | log | Also linear and quantile. |
 | Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are also included. |
 | Low / high | from the preset | Used when the preset is Custom. |

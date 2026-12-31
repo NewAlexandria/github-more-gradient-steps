@@ -37,6 +37,14 @@ describe('applyGradient', () => {
     expect(document.querySelectorAll('[data-mgs-legend]')).toHaveLength(12)
   })
 
+  it('uses six log steps by default', () => {
+    loadFixture()
+    applyGradient(DEFAULT_SETTINGS, document)
+    expect(DEFAULT_SETTINGS.steps).toBe(6)
+    expect(DEFAULT_SETTINGS.scale).toBe('log')
+    expect(document.querySelectorAll('[data-mgs-legend]')).toHaveLength(6)
+  })
+
   it('restores GitHub legend swatches', () => {
     loadFixture()
     applyGradient(DEFAULT_SETTINGS, document)
