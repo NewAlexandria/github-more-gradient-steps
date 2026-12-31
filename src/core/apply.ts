@@ -8,6 +8,7 @@ const CELL_SELECTOR = 'td.ContributionCalendar-day'
 const STEP_ATTR = 'data-mgs-step'
 const LEGEND_ATTR = 'data-mgs-legend'
 const ORIGINAL_BG_ATTR = 'data-mgs-original-bg'
+const PEAK_ATTR = 'data-mgs-peak'
 
 export interface DayCount {
   cell: HTMLTableCellElement
@@ -31,6 +32,7 @@ export function applyGradient(settings: Settings, root: ParentNode = document): 
 
   const days = readDayCounts(root)
   if (days.length === 0) return 0
+  for (const day of days) clearPeakOutline(day.cell)
 
   const knownCounts = days.some((day) => day.count !== null)
   const resolved = days.map((day) => ({
@@ -50,6 +52,7 @@ export function applyGradient(settings: Settings, root: ParentNode = document): 
   }
 
   rebuildLegends(root, spectrum.empty, palette)
+  outlinePeakDays(painted, settings.topDays, isDarkTheme(root))
   return new Set(
     painted.map((day) => day.cell.style.getPropertyValue('background-color')),
   ).size
@@ -62,6 +65,7 @@ export function restoreGradient(root: ParentNode = document): void {
     if (original) cell.style.backgroundColor = original
     cell.removeAttribute(ORIGINAL_BG_ATTR)
     cell.removeAttribute(STEP_ATTR)
+    clearPeakOutline(cell)
   }
 
   for (const legend of Array.from(root.querySelectorAll<HTMLElement>(`[${LEGEND_ATTR}]`))) {
@@ -102,6 +106,37 @@ function countForCell(cell: HTMLTableCellElement, root: ParentNode): number | nu
 function fallbackCount(level: number): number {
   if (!Number.isFinite(level) || level <= 0) return 0
   return level
+}
+
+export function peakOutlineColor(dark: boolean): string {
+  return dark ? '#ffffff' : '#000000'
+}
+
+function outlinePeakDays(
+  days: Array<DayCount & { count: number }>,
+  topDays: number,
+  dark: boolean,
+): void {
+  for (const day of days) clearPeakOutline(day.cell)
+
+  const positive = days.filter((day) => day.count > 0).sort((a, b) => b.count - a.count)
+  if (positive.length === 0) return
+
+  const cutoffIndex = Math.min(topDays, positive.length) - 1
+  const cutoff = positive[cutoffIndex]?.count ?? 0
+  const color = peakOutlineColor(dark)
+  for (const day of positive) {
+    if (day.count < cutoff) continue
+    day.cell.setAttribute(PEAK_ATTR, '')
+    day.cell.style.setProperty('outline', `1px solid ${color}`, 'important')
+    day.cell.style.setProperty('outline-offset', '0px', 'important')
+  }
+}
+
+function clearPeakOutline(cell: HTMLElement): void {
+  cell.style.removeProperty('outline')
+  cell.style.removeProperty('outline-offset')
+  cell.removeAttribute(PEAK_ATTR)
 }
 
 function paintCell(cell: HTMLElement, color: string, bucket: number): void {

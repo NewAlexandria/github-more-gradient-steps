@@ -11,6 +11,7 @@ export function settingsFromForm(form: HTMLFormElement): Settings {
     preset: String(data.get('preset') ?? ''),
     low: String(data.get('low') ?? ''),
     high: String(data.get('high') ?? ''),
+    topDays: Number(data.get('topDays')),
   })
 }
 
@@ -22,6 +23,7 @@ export function fillForm(form: HTMLFormElement, settings: Settings): void {
   const preset = form.elements.namedItem('preset')
   const low = form.elements.namedItem('low')
   const high = form.elements.namedItem('high')
+  const topDays = form.elements.namedItem('topDays')
 
   if (enabled instanceof HTMLInputElement) enabled.checked = settings.enabled
   if (steps instanceof HTMLInputElement) steps.value = String(settings.steps)
@@ -30,6 +32,7 @@ export function fillForm(form: HTMLFormElement, settings: Settings): void {
   if (preset instanceof HTMLSelectElement && isPresetId(settings.preset)) preset.value = settings.preset
   if (low instanceof HTMLInputElement) low.value = settings.low
   if (high instanceof HTMLInputElement) high.value = settings.high
+  if (topDays instanceof HTMLSelectElement) topDays.value = String(settings.topDays)
   syncCustomFields(form, settings.preset)
 }
 
