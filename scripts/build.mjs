@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const userscriptHeader = `// ==UserScript==
 // @name         GitHub More Gradient Steps
 // @namespace    https://github.com/NewAlexandria/github-more-gradient-steps
-// @version      0.1.0
+// @version      0.2.0
 // @description  More gradient steps for the GitHub contribution graph
 // @author       NewAlexandria
 // @license      MIT
