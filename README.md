@@ -10,21 +10,21 @@ This changes the graph you see. Other people still see GitHub’s five-color cal
 
 ## Example
 
-These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,870 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
 
 ![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
 
-The screenshots below show eight contribution colors. A fresh install starts at six, on the log scale. The legend grows to match the step count, so ordinary busy days and outlier days land on different shades.
+A fresh install starts at six contribution colors, on the log scale. The legend grows to match the step count, so ordinary busy days and outlier days land on different shades. The busiest days in the year on screen are outlined. The default outlines the top 5 days, and the outline is black on a light theme.
 
-![NewAlexandria’s profile after the calendar is recolored with eight gradient steps](docs/newalexandria-eight-gradient-steps.png)
+![NewAlexandria’s profile after the calendar is recolored with six gradient steps and the five busiest days outlined](docs/newalexandria-peak-outlines.png)
 
-The userscript adds a **More gradient steps** panel on the calendar. The step count, scale, and spectrum can change there.
+The userscript adds a **More gradient steps** panel on the calendar. The steps slider sets how many colors to use. The outline slider sets how many of the busiest days to highlight, from 3 to 5.
 
-![Userscript settings panel on NewAlexandria’s contribution calendar](docs/newalexandria-settings-panel.png)
+![Userscript settings panel with the steps slider at 6, the outline slider at 5, and the busiest days outlined](docs/newalexandria-settings-panel.png)
 
 The Chrome and Firefox plugin uses the same settings in its popup.
 
-![Extension popup with step count, scale, preset, and spectrum preview](docs/extension-popup.png)
+![Extension popup with the steps slider at 6 and the outline-top-days slider at 5](docs/extension-popup.png)
 
 ## What it does
 
@@ -33,13 +33,14 @@ The Chrome and Firefox plugin uses the same settings in its popup.
 - Defaults to a **log scale**, so a 411-contribution day does not flatten a 20-contribution day into the same color.
 - Interpolates a spectrum in OKLCH between a low and high color.
 - Rebuilds the Less / More legend to match the new step count.
+- Outlines the busiest days in the year on screen. A slider sets that count from 3 to 5.
 - Recolors every GitHub profile calendar you open, and follows year switches.
 
 ## Userscript
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
 2. Open the [userscript](https://raw.githubusercontent.com/NewAlexandria/github-more-gradient-steps/main/userscript/github-more-gradient-steps.user.js) and install it. The same file is in [`userscript/github-more-gradient-steps.user.js`](userscript/github-more-gradient-steps.user.js).
-3. Open any GitHub profile. Use the **More gradient steps** panel on the calendar to change the step count, scale, and colors.
+3. Open any GitHub profile. Use the **More gradient steps** panel on the calendar to change the step count, how many peak days are outlined, the scale, and the colors.
 
 ## Chrome and Firefox plugin
 
@@ -69,7 +70,7 @@ npm run package
 
 That writes the Chrome zip and Firefox xpi under `dist/`. `npm run build` still writes an unpacked extension to `dist/extension`.
 
-Open the plugin popup to set the step count, scale, preset, and spectrum. Settings sync through the browser.
+Open the plugin popup to set the step count, how many peak days are outlined, the scale, preset, and spectrum. Settings sync through the browser.
 
 Do not run the userscript and the plugin together.
 
