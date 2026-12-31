@@ -44,11 +44,12 @@ export function applyGradient(settings: Settings, root: ParentNode = document): 
   const maxCount = Math.max(0, ...counts)
   const positiveCounts = counts.filter((count) => count > 0)
   const spectrum = spectrumFor(settings.preset, isDarkTheme(root), settings.low, settings.high)
-  const palette = buildPalette(settings.steps, spectrum.low, spectrum.high)
+  const palette = buildPalette(settings.steps, spectrum.stops)
+  const high = spectrum.stops[spectrum.stops.length - 1] ?? spectrum.empty
 
   for (const day of painted) {
     const bucket = bucketForCount(day.count, maxCount, settings.steps, settings.scale, positiveCounts)
-    paintCell(day.cell, bucket === 0 ? spectrum.empty : palette[bucket - 1] ?? spectrum.high, bucket)
+    paintCell(day.cell, bucket === 0 ? spectrum.empty : palette[bucket - 1] ?? high, bucket)
   }
 
   rebuildLegends(root, spectrum.empty, palette)

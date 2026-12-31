@@ -1,15 +1,20 @@
-export type PresetId = 'github' | 'ocean' | 'ember' | 'violet' | 'custom'
+export type PresetId = 'github' | 'ocean' | 'ember' | 'violet' | 'rainbow' | 'heat' | 'custom'
 
 export interface Spectrum {
   empty: string
-  low: string
-  high: string
+  stops: string[]
 }
 
 const HEX_RE = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i
 
 export function isPresetId(value: unknown): value is PresetId {
-  return value === 'github' || value === 'ocean' || value === 'ember' || value === 'violet' || value === 'custom'
+  return value === 'github'
+    || value === 'ocean'
+    || value === 'ember'
+    || value === 'violet'
+    || value === 'rainbow'
+    || value === 'heat'
+    || value === 'custom'
 }
 
 export function normalizeHex(value: string, fallback: string): string {
@@ -22,62 +27,94 @@ export function normalizeHex(value: string, fallback: string): string {
 }
 
 export function spectrumFor(preset: PresetId, dark: boolean, customLow: string, customHigh: string): Spectrum {
+  const empty = dark ? '#151b23' : '#eff2f5'
+
   if (preset === 'custom') {
     return {
-      empty: dark ? '#151b23' : '#eff2f5',
-      low: normalizeHex(customLow, dark ? '#033a16' : '#aceebb'),
-      high: normalizeHex(customHigh, dark ? '#56d364' : '#116329'),
+      empty,
+      stops: [
+        normalizeHex(customLow, dark ? '#033a16' : '#aceebb'),
+        normalizeHex(customHigh, dark ? '#56d364' : '#116329'),
+      ],
     }
   }
 
   if (preset === 'ocean') {
     return dark
-      ? { empty: '#151b23', low: '#0a3069', high: '#79c0ff' }
-      : { empty: '#eff2f5', low: '#b6e3ff', high: '#0550ae' }
+      ? { empty, stops: ['#0a3069', '#79c0ff'] }
+      : { empty, stops: ['#b6e3ff', '#0550ae'] }
   }
 
   if (preset === 'ember') {
     return dark
-      ? { empty: '#151b23', low: '#5c1d0e', high: '#ffa657' }
-      : { empty: '#eff2f5', low: '#ffd8b5', high: '#bc4c00' }
+      ? { empty, stops: ['#5c1d0e', '#ffa657'] }
+      : { empty, stops: ['#ffd8b5', '#bc4c00'] }
   }
 
   if (preset === 'violet') {
     return dark
-      ? { empty: '#151b23', low: '#3b1d6e', high: '#d2a8ff' }
-      : { empty: '#eff2f5', low: '#e6d5ff', high: '#6639ba' }
+      ? { empty, stops: ['#3b1d6e', '#d2a8ff'] }
+      : { empty, stops: ['#e6d5ff', '#6639ba'] }
+  }
+
+  if (preset === 'rainbow') {
+    return dark
+      ? { empty, stops: ['#e2c5ff', '#79b8ff', '#56d4dd', '#56d364', '#f5d76e', '#ffb86b', '#ff8b82'] }
+      : { empty, stops: ['#8b5cf6', '#388bfd', '#22b8cf', '#3fb950', '#f0c000', '#f0883e', '#f85149'] }
+  }
+
+  if (preset === 'heat') {
+    return dark
+      ? { empty, stops: ['#56d364', '#f5d76e', '#ff8b82'] }
+      : { empty, stops: ['#3fb950', '#f0c000', '#f85149'] }
   }
 
   return dark
-    ? { empty: '#151b23', low: '#033a16', high: '#56d364' }
-    : { empty: '#eff2f5', low: '#aceebb', high: '#116329' }
+    ? { empty, stops: ['#033a16', '#56d364'] }
+    : { empty, stops: ['#aceebb', '#116329'] }
 }
 
-export function buildPalette(steps: number, low: string, high: string): string[] {
+export function buildPalette(steps: number, stops: string[]): string[] {
   const n = Math.max(1, Math.round(steps))
-  if (n === 1) return [normalizeHex(high, '#116329')]
-  const from = normalizeHex(low, '#aceebb')
-  const to = normalizeHex(high, '#116329')
-  const start = hexToOklch(from)
-  const end = hexToOklch(to)
-  const colors: string[] = []
+  const colors = (stops.length > 0 ? stops : ['#116329']).map((stop, index, all) => (
+    normalizeHex(stop, index === all.length - 1 ? '#116329' : '#aceebb')
+  ))
+  const last = colors[colors.length - 1] ?? '#116329'
+  if (n === 1) return [last]
+  if (colors.length === 1) return Array.from({ length: n }, () => last)
+
+  const segments = colors.length - 1
+  const points = colors.map(hexToOklch)
+  const palette: string[] = []
   for (let i = 0; i < n; i += 1) {
     if (i === 0) {
-      colors.push(from)
+      palette.push(colors[0] ?? last)
       continue
     }
     if (i === n - 1) {
-      colors.push(to)
+      palette.push(last)
       continue
     }
-    const t = i / (n - 1)
-    colors.push(oklchToHex({
+    const position = (i / (n - 1)) * segments
+    const segment = Math.min(Math.floor(position), segments - 1)
+    const t = position - segment
+    if (t < 1e-9) {
+      palette.push(colors[segment] ?? last)
+      continue
+    }
+    const start = points[segment]
+    const end = points[segment + 1]
+    if (!start || !end) {
+      palette.push(last)
+      continue
+    }
+    palette.push(oklchToHex({
       l: lerp(start.l, end.l, t),
       c: lerp(start.c, end.c, t),
       h: lerpHue(start.h, end.h, t),
     }))
   }
-  return colors
+  return palette
 }
 
 interface Oklch {
