@@ -6,6 +6,24 @@ GitHub still paints the contribution calendar with **five colors**. In the age o
 
 This changes the graph you see. Other people still see GitHub’s five-color calendar unless they install the script or plugin.
 
+## Example
+
+These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,870 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+
+![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
+
+More gradient steps redraws the same calendar with eight contribution colors. The legend grows to match, so ordinary busy days and outlier days land on different shades.
+
+![NewAlexandria’s profile after the calendar is recolored with eight gradient steps](docs/newalexandria-eight-gradient-steps.png)
+
+The userscript adds a **More gradient steps** panel on the calendar. The step count, scale, and spectrum can change there.
+
+![Userscript settings panel on NewAlexandria’s contribution calendar](docs/newalexandria-settings-panel.png)
+
+The Chrome and Firefox plugin uses the same settings in its popup.
+
+![Extension popup with step count, scale, preset, and spectrum preview](docs/extension-popup.png)
+
 ## What it does
 
 - Reads each day’s contribution count from GitHub’s tooltip (`7 contributions on March 8th.`, `No contributions on …`).
