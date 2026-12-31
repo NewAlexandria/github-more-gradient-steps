@@ -10,7 +10,7 @@ This changes the graph you see. Other people still see GitHub’s five-color cal
 
 ## Example
 
-These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,896 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
 
 ![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
 
@@ -48,14 +48,14 @@ Download the packages from the [latest GitHub release](https://github.com/NewAle
 
 **Chrome / Chromium**
 
-1. Download `github-more-gradient-steps-chrome-0.1.0.zip` and unzip it.
+1. Download `github-more-gradient-steps-chrome-0.2.0.zip` and unzip it.
 2. Open `chrome://extensions`.
 3. Enable Developer mode.
 4. Load unpacked, and select the unzipped folder. That folder contains `manifest.json`.
 
 **Firefox**
 
-1. Download `github-more-gradient-steps-firefox-0.1.0.xpi`.
+1. Download `github-more-gradient-steps-firefox-0.2.0.xpi`.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Load Temporary Add-on, and select the `.xpi` file.
 
