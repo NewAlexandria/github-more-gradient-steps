@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
@@ -29,3 +29,4 @@ await build({ configFile: resolve(root, 'vite.extension-content.config.ts') })
 
 mkdirSync(resolve(root, 'dist/extension'), { recursive: true })
 copyFileSync(resolve(root, 'extension/manifest.json'), resolve(root, 'dist/extension/manifest.json'))
+cpSync(resolve(root, 'icons'), resolve(root, 'dist/extension/icons'), { recursive: true })

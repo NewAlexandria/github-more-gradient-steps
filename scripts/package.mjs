@@ -19,7 +19,18 @@ if (build.status !== 0) {
   throw new Error('Build failed')
 }
 
-const required = ['manifest.json', 'content.js', 'popup.html', 'popup.js', 'popup.css']
+const required = [
+  'manifest.json',
+  'content.js',
+  'popup.html',
+  'popup.js',
+  'popup.css',
+  'icons/icon-16.png',
+  'icons/icon-32.png',
+  'icons/icon-48.png',
+  'icons/icon-128.png',
+  'icons/icon.ico',
+]
 const extensionDir = resolve(root, 'dist/extension')
 const chromeDir = resolve(root, 'dist/package-chrome')
 const firefoxDir = resolve(root, 'dist/package-firefox')

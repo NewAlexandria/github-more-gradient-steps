@@ -31,7 +31,7 @@ npm test
 npm run package
 ```
 
-`npm run package` rebuilds the extension and writes the zip and xpi under `dist/`. Check that each archive has `manifest.json`, `content.js`, `popup.html`, `popup.js`, and `popup.css` at the archive root:
+`npm run package` rebuilds the extension and writes the zip and xpi under `dist/`. Check that each archive has `manifest.json`, `content.js`, `popup.html`, `popup.js`, `popup.css`, and the `icons/` files at the archive root:
 
 ```bash
 unzip -l dist/github-more-gradient-steps-chrome-X.Y.Z.zip

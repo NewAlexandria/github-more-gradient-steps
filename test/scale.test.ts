@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { bucketForCount, clampSteps } from '../src/core/scale'
+import { bucketForCount, clampSteps, DEFAULT_STEPS } from '../src/core/scale'
 
 describe('scale', () => {
+  it('defaults to 6 steps', () => {
+    expect(DEFAULT_STEPS).toBe(6)
+    expect(clampSteps(Number.NaN)).toBe(6)
+  })
+
   it('clamps the step count to 2..32', () => {
     expect(clampSteps(8)).toBe(8)
     expect(clampSteps(1)).toBe(2)
