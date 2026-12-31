@@ -24,6 +24,7 @@ export function fillForm(form: HTMLFormElement, settings: Settings): void {
   const low = form.elements.namedItem('low')
   const high = form.elements.namedItem('high')
   const topDays = form.elements.namedItem('topDays')
+  const topDaysValue = form.querySelector('[data-top-days-value]')
 
   if (enabled instanceof HTMLInputElement) enabled.checked = settings.enabled
   if (steps instanceof HTMLInputElement) steps.value = String(settings.steps)
@@ -32,7 +33,8 @@ export function fillForm(form: HTMLFormElement, settings: Settings): void {
   if (preset instanceof HTMLSelectElement && isPresetId(settings.preset)) preset.value = settings.preset
   if (low instanceof HTMLInputElement) low.value = settings.low
   if (high instanceof HTMLInputElement) high.value = settings.high
-  if (topDays instanceof HTMLSelectElement) topDays.value = String(settings.topDays)
+  if (topDays instanceof HTMLInputElement) topDays.value = String(settings.topDays)
+  if (topDaysValue) topDaysValue.textContent = String(settings.topDays)
   syncCustomFields(form, settings.preset)
 }
 
@@ -40,7 +42,9 @@ export function bindForm(form: HTMLFormElement, onChange: (settings: Settings) =
   const emit = () => {
     const settings = settingsFromForm(form)
     const stepsValue = form.querySelector('[data-steps-value]')
+    const topDaysValue = form.querySelector('[data-top-days-value]')
     if (stepsValue) stepsValue.textContent = String(clampSteps(settings.steps))
+    if (topDaysValue) topDaysValue.textContent = String(settings.topDays)
     syncCustomFields(form, settings.preset)
     onChange(settings)
   }
