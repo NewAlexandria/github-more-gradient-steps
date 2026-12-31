@@ -18,7 +18,7 @@ This changes the graph you see. Other people still see GitHub’s five-color cal
 ## Userscript
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
-2. Open [`userscript/github-more-gradient-steps.user.js`](userscript/github-more-gradient-steps.user.js) and install it.
+2. Open the [userscript](https://raw.githubusercontent.com/NewAlexandria/github-more-gradient-steps/main/userscript/github-more-gradient-steps.user.js) and install it. The same file is in [`userscript/github-more-gradient-steps.user.js`](userscript/github-more-gradient-steps.user.js).
 3. Open any GitHub profile. Use the **More gradient steps** panel on the calendar to change the step count, scale, and colors.
 
 ## Chrome and Firefox plugin
