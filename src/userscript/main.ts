@@ -55,6 +55,9 @@ function ensurePanel(): void {
       <label>Steps <span data-steps-value>6</span>
         <input type="range" name="steps" min="2" max="32" step="1" />
       </label>
+      <label>Outline top days <span data-top-days-value>5</span>
+        <input type="range" name="topDays" min="3" max="5" step="1" />
+      </label>
       <label>Scale
         <select name="scale">
           <option value="log">Log</option>

@@ -81,6 +81,7 @@ Release steps are in [RELEASING.md](RELEASING.md).
 | --- | --- | --- |
 | Steps | 6 | Contribution colors, not counting empty days. Range 2–32. |
 | Scale | log | Also linear and quantile. |
+| Outline top days | 5 | Slider for how many of the busiest days in the year on screen are outlined. Range 3–5. Ties at the cutoff are included. The outline is black on a light theme and white on a dark theme. |
 | Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are also included. |
 | Low / high | from the preset | Used when the preset is Custom. |
 

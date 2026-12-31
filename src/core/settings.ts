@@ -8,7 +8,12 @@ export interface Settings {
   preset: PresetId
   low: string
   high: string
+  topDays: number
 }
+
+export const MIN_TOP_DAYS = 3
+export const MAX_TOP_DAYS = 5
+export const DEFAULT_TOP_DAYS = 5
 
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
@@ -17,6 +22,12 @@ export const DEFAULT_SETTINGS: Settings = {
   preset: 'github',
   low: '#aceebb',
   high: '#116329',
+  topDays: DEFAULT_TOP_DAYS,
+}
+
+export function clampTopDays(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_TOP_DAYS
+  return Math.min(MAX_TOP_DAYS, Math.max(MIN_TOP_DAYS, Math.round(value)))
 }
 
 export const SETTINGS_KEY = 'github-more-gradient-steps'
@@ -30,5 +41,6 @@ export function normalizeSettings(input: unknown): Settings {
     preset: isPresetId(raw.preset) ? raw.preset : DEFAULT_SETTINGS.preset,
     low: normalizeHex(typeof raw.low === 'string' ? raw.low : DEFAULT_SETTINGS.low, DEFAULT_SETTINGS.low),
     high: normalizeHex(typeof raw.high === 'string' ? raw.high : DEFAULT_SETTINGS.high, DEFAULT_SETTINGS.high),
+    topDays: clampTopDays(typeof raw.topDays === 'number' ? raw.topDays : DEFAULT_TOP_DAYS),
   }
 }
