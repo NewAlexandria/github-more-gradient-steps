@@ -4,13 +4,13 @@
 
 GitHub still paints the contribution calendar with **five colors**. In the age of AI, a single day can land **400+ commits**. GitHub’s top shade then swallows the rest of the year: ordinary busy days and outlier days look the same, and most of the calendar collapses into one or two greens.
 
-**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **six contribution colors** plus the empty-day color, on a log scale. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen.
+**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **six contribution colors** plus the empty-day color, on a log scale. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen. Rainbow and Green, yellow, red use more than two color stops, so a larger step count stays easier to tell apart.
 
 This changes the graph you see. Other people still see GitHub’s five-color calendar unless they install the script or plugin.
 
 ## Example
 
-These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,896 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,898 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
 
 ![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
 
@@ -22,9 +22,21 @@ The userscript adds a **More gradient steps** panel on the calendar. The steps s
 
 ![Userscript settings panel with the steps slider at 6, the outline slider at 5, and the busiest days outlined](docs/newalexandria-settings-panel.png)
 
+Rainbow spreads twelve steps from violet through red. Green, yellow, red does the same with three stops. Both keep the busiest days outlined.
+
+![NewAlexandria’s profile recolored with the Rainbow preset and twelve gradient steps](docs/newalexandria-rainbow-spectrum.png)
+
+![Userscript settings panel with the Rainbow preset and the steps slider at 12](docs/newalexandria-rainbow-settings.png)
+
+![NewAlexandria’s profile recolored with the Green, yellow, red preset and twelve gradient steps](docs/newalexandria-heat-spectrum.png)
+
+![Userscript settings panel with the Green, yellow, red preset and the steps slider at 12](docs/newalexandria-heat-settings.png)
+
 The Chrome and Firefox plugin uses the same settings in its popup.
 
 ![Extension popup with the steps slider at 6 and the outline-top-days slider at 5](docs/extension-popup.png)
+
+![Extension popup with the Rainbow preset and the steps slider at 12](docs/extension-popup-rainbow.png)
 
 ## What it does
 
@@ -83,7 +95,7 @@ Release steps are in [RELEASING.md](RELEASING.md).
 | Steps | 6 | Contribution colors, not counting empty days. Range 2–32. |
 | Scale | log | Also linear and quantile. |
 | Outline top days | 5 | Slider for how many of the busiest days in the year on screen are outlined. Range 3–5. Ties at the cutoff are included. The outline is black on a light theme and white on a dark theme. |
-| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, violet, rainbow, and green-yellow-red are also included. |
+| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are two-stop spectra. Rainbow uses seven stops, and Green, yellow, red uses three. |
 | Low / high | from the preset | Used when the preset is Custom. Custom stays a two-color low and high pair. |
 
 ## Prior art
