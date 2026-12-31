@@ -1,0 +1,78 @@
+# More gradient steps for the GitHub contribution graph
+
+GitHub still paints the contribution calendar with **five colors**. In the age of AI, a single day can land **400+ commits**. GitHub’s top shade then swallows the rest of the year: ordinary busy days and outlier days look the same, and most of the calendar collapses into one or two greens.
+
+**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **eight contribution colors** plus the empty-day color. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen.
+
+This changes the graph you see. Other people still see GitHub’s five-color calendar unless they install the script or plugin.
+
+## What it does
+
+- Reads each day’s contribution count from GitHub’s tooltip (`7 contributions on March 8th.`, `No contributions on …`).
+- Buckets those counts into the number of steps you choose.
+- Defaults to a **log scale**, so a 411-contribution day does not flatten a 20-contribution day into the same color.
+- Interpolates a spectrum in OKLCH between a low and high color.
+- Rebuilds the Less / More legend to match the new step count.
+- Recolors every GitHub profile calendar you open, and follows year switches.
+
+## Userscript
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+2. Open [`userscript/github-more-gradient-steps.user.js`](userscript/github-more-gradient-steps.user.js) and install it.
+3. Open any GitHub profile. Use the **More gradient steps** panel on the calendar to change the step count, scale, and colors.
+
+## Chrome and Firefox plugin
+
+```bash
+npm install
+npm run build
+```
+
+**Chrome / Chromium**
+
+1. Open `chrome://extensions`.
+2. Enable Developer mode.
+3. Load unpacked, and select `dist/extension`.
+
+**Firefox**
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Load Temporary Add-on, and select `dist/extension/manifest.json`.
+
+Open the plugin popup to set the step count, scale, preset, and spectrum. Settings sync through the browser.
+
+Do not run the userscript and the plugin together.
+
+## Settings
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Steps | 8 | Contribution colors, not counting empty days. Range 2–32. |
+| Scale | log | Also linear and quantile. |
+| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are also included. |
+| Low / high | from the preset | Used when the preset is Custom. |
+
+## Prior art
+
+These projects recolor or redraw the graph. They stay on GitHub’s five shades, or they draw a separate image:
+
+- [williambelle/github-contribution-color-graph](https://github.com/williambelle/github-contribution-color-graph)
+- [ridemountainpig/github-colorful-contribution-graph](https://github.com/ridemountainpig/github-colorful-contribution-graph)
+- [a104437ana/gitcolors](https://github.com/a104437ana/gitcolors)
+- [nhattran998/graph-color-github](https://github.com/nhattran998/graph-color-github)
+
+Count-based shading with five colors: [albertyw/github-contributions-shade](https://github.com/albertyw/github-contributions-shade).
+
+## Develop
+
+```bash
+npm install
+npm test
+npm run build
+```
+
+`fixtures/calendar.html` mirrors the live GitHub calendar: `td.ContributionCalendar-day` cells and separate `<tool-tip>` counts. GitHub does not put `data-count` on the cells. After a build, `demo/fixture.html` loads the userscript against that calendar shape.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

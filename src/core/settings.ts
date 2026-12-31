@@ -1,0 +1,34 @@
+import { isPresetId, normalizeHex, type PresetId } from './palette'
+import { clampSteps, DEFAULT_STEPS, isScaleMode, type ScaleMode } from './scale'
+
+export interface Settings {
+  enabled: boolean
+  steps: number
+  scale: ScaleMode
+  preset: PresetId
+  low: string
+  high: string
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  enabled: true,
+  steps: DEFAULT_STEPS,
+  scale: 'log',
+  preset: 'github',
+  low: '#aceebb',
+  high: '#116329',
+}
+
+export const SETTINGS_KEY = 'github-more-gradient-steps'
+
+export function normalizeSettings(input: unknown): Settings {
+  const raw = input && typeof input === 'object' ? input as Partial<Settings> : {}
+  return {
+    enabled: raw.enabled !== false,
+    steps: clampSteps(typeof raw.steps === 'number' ? raw.steps : DEFAULT_STEPS),
+    scale: isScaleMode(raw.scale) ? raw.scale : DEFAULT_SETTINGS.scale,
+    preset: isPresetId(raw.preset) ? raw.preset : DEFAULT_SETTINGS.preset,
+    low: normalizeHex(typeof raw.low === 'string' ? raw.low : DEFAULT_SETTINGS.low, DEFAULT_SETTINGS.low),
+    high: normalizeHex(typeof raw.high === 'string' ? raw.high : DEFAULT_SETTINGS.high, DEFAULT_SETTINGS.high),
+  }
+}

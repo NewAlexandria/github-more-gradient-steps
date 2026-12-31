@@ -1,0 +1,98 @@
+.mgs-panel {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--borderColor-default, #d1d9e0);
+  border-radius: 8px;
+  background: var(--bgColor-muted, #f6f8fa);
+  color: var(--fgColor-default, #1f2328);
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+}
+
+.mgs-panel,
+.mgs-panel * {
+  box-sizing: border-box;
+}
+
+.mgs-panel label {
+  display: grid;
+  gap: 4px;
+  color: inherit;
+}
+
+.mgs-panel label.mgs-row,
+.mgs-panel .mgs-row {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 8px;
+}
+
+.mgs-panel input[type="checkbox"] {
+  width: 1rem !important;
+  height: 1rem !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+}
+
+.mgs-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mgs-panel:not([open]) > :not(summary) {
+  display: none !important;
+}
+
+.mgs-panel .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+}
+
+.mgs-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mgs-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.mgs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mgs-row[hidden],
+.mgs-form [hidden] {
+  display: none !important;
+}
+
+.mgs-preview {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.mgs-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  outline: 1px solid rgba(31, 35, 40, 0.15);
+}
+
+.mgs-form input[type="range"] {
+  width: 100%;
+}
+
+.mgs-form select,
+.mgs-form input[type="color"] {
+  max-width: 100%;
+}

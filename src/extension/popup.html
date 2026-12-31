@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>More gradient steps</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1>More gradient steps</h1>
+      <p class="lede">GitHub still shows five colors. Set how many gradient steps the contribution graph should use.</p>
+      <p id="status" class="status" hidden></p>
+      <form id="settings" class="mgs-form">
+        <label class="mgs-row"><input type="checkbox" name="enabled" /> Recolor GitHub calendars</label>
+        <label>Steps <span data-steps-value>8</span>
+          <input type="range" name="steps" min="2" max="32" step="1" />
+        </label>
+        <label>Scale
+          <select name="scale">
+            <option value="log">Log</option>
+            <option value="linear">Linear</option>
+            <option value="quantile">Quantile</option>
+          </select>
+        </label>
+        <label>Preset
+          <select name="preset">
+            <option value="github">GitHub green</option>
+            <option value="ocean">Ocean</option>
+            <option value="ember">Ember</option>
+            <option value="violet">Violet</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <div class="mgs-row" data-custom-colors hidden>
+          <label>Low <input type="color" name="low" /></label>
+          <label>High <input type="color" name="high" /></label>
+        </div>
+        <div class="mgs-preview" data-preview aria-label="Current spectrum"></div>
+      </form>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
