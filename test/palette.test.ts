@@ -17,7 +17,7 @@ describe('palette', () => {
 
   it('spreads a multi-stop spectrum across the requested steps', () => {
     const stops = spectrumFor('heat', false, '#000000', '#ffffff').stops
-    expect(stops).toEqual(['#1a7f37', '#9a6700', '#cf222e'])
+    expect(stops).toEqual(['#3fb950', '#f0c000', '#f85149'])
     const palette = buildPalette(3, stops)
     expect(palette).toEqual(stops)
     const wider = buildPalette(9, stops)
@@ -32,7 +32,10 @@ describe('palette', () => {
     expect(stops).toHaveLength(7)
     const palette = buildPalette(7, stops)
     expect(palette).toEqual(stops)
-    expect(palette[0]).toBe('#6639ba')
-    expect(palette[6]).toBe('#cf222e')
+    expect(palette[0]).toBe('#8b5cf6')
+    expect(palette[1]).toBe('#388bfd')
+    expect(palette[3]).toBe('#3fb950')
+    expect(palette[4]).toBe('#f0c000')
+    expect(palette[6]).toBe('#f85149')
   })
 })

@@ -59,14 +59,14 @@ export function spectrumFor(preset: PresetId, dark: boolean, customLow: string, 
 
   if (preset === 'rainbow') {
     return dark
-      ? { empty, stops: ['#d2a8ff', '#79c0ff', '#39c5cf', '#3fb950', '#e3b341', '#ffa657', '#ff7b72'] }
-      : { empty, stops: ['#6639ba', '#0550ae', '#1b7c83', '#1a7f37', '#9a6700', '#bc4c00', '#cf222e'] }
+      ? { empty, stops: ['#e2c5ff', '#79b8ff', '#56d4dd', '#56d364', '#f5d76e', '#ffb86b', '#ff8b82'] }
+      : { empty, stops: ['#8b5cf6', '#388bfd', '#22b8cf', '#3fb950', '#f0c000', '#f0883e', '#f85149'] }
   }
 
   if (preset === 'heat') {
     return dark
-      ? { empty, stops: ['#3fb950', '#e3b341', '#ff7b72'] }
-      : { empty, stops: ['#1a7f37', '#9a6700', '#cf222e'] }
+      ? { empty, stops: ['#56d364', '#f5d76e', '#ff8b82'] }
+      : { empty, stops: ['#3fb950', '#f0c000', '#f85149'] }
   }
 
   return dark
