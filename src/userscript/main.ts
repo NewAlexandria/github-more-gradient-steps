@@ -71,6 +71,8 @@ function ensurePanel(): void {
           <option value="ocean">Ocean</option>
           <option value="ember">Ember</option>
           <option value="violet">Violet</option>
+          <option value="rainbow">Rainbow</option>
+          <option value="heat">Green, yellow, red</option>
           <option value="custom">Custom</option>
         </select>
       </label>
@@ -93,6 +95,6 @@ function updatePreview(): void {
   const preview = document.querySelector<HTMLElement>(`[${PANEL_ATTR}] [data-preview]`)
   if (!preview) return
   const spectrum = spectrumFor(settings.preset, isDarkTheme(), settings.low, settings.high)
-  renderPreview(preview, [spectrum.empty, ...buildPalette(settings.steps, spectrum.low, spectrum.high)])
+  renderPreview(preview, [spectrum.empty, ...buildPalette(settings.steps, spectrum.stops)])
   if (settings.enabled) applyGradient(settings, document)
 }

@@ -31,7 +31,7 @@ The Chrome and Firefox plugin uses the same settings in its popup.
 - Reads each day’s contribution count from GitHub’s tooltip (`7 contributions on March 8th.`, `No contributions on …`).
 - Buckets those counts into the number of steps you choose.
 - Defaults to a **log scale**, so a 411-contribution day does not flatten a 20-contribution day into the same color.
-- Interpolates a spectrum in OKLCH between a low and high color.
+- Interpolates a spectrum in OKLCH across the preset’s color stops. Rainbow uses seven stops, and Green, yellow, red uses three.
 - Rebuilds the Less / More legend to match the new step count.
 - Outlines the busiest days in the year on screen. A slider sets that count from 3 to 5.
 - Recolors every GitHub profile calendar you open, and follows year switches.
@@ -83,8 +83,8 @@ Release steps are in [RELEASING.md](RELEASING.md).
 | Steps | 6 | Contribution colors, not counting empty days. Range 2–32. |
 | Scale | log | Also linear and quantile. |
 | Outline top days | 5 | Slider for how many of the busiest days in the year on screen are outlined. Range 3–5. Ties at the cutoff are included. The outline is black on a light theme and white on a dark theme. |
-| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are also included. |
-| Low / high | from the preset | Used when the preset is Custom. |
+| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, violet, rainbow, and green-yellow-red are also included. |
+| Low / high | from the preset | Used when the preset is Custom. Custom stays a two-color low and high pair. |
 
 ## Prior art
 
