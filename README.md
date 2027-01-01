@@ -10,33 +10,49 @@ This changes the graph you see. Other people still see GitHub’s five-color cal
 
 ## Example
 
-These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,898 contributions. GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+These screenshots are from [NewAlexandria](https://github.com/NewAlexandria)’s profile. That year has 12,898 contributions.
 
-![NewAlexandria’s GitHub profile with the default five-color contribution calendar](docs/newalexandria-github-five-colors.png)
+### Five-color calendar
+
+GitHub paints the calendar with five colors, and most of the busy days share the same few greens.
+
+<img src="docs/newalexandria-github-five-colors.png" alt="NewAlexandria’s GitHub profile with the default five-color contribution calendar" width="80%" />
+
+### Six gradient steps
 
 A fresh install starts at six contribution colors, on the log scale. The legend grows to match the step count, so ordinary busy days and outlier days land on different shades. The busiest days in the year on screen are outlined. The default outlines the top 5 days, and the outline is black on a light theme.
 
-![NewAlexandria’s profile after the calendar is recolored with six gradient steps and the five busiest days outlined](docs/newalexandria-peak-outlines.png)
+<img src="docs/newalexandria-peak-outlines.png" alt="NewAlexandria’s profile after the calendar is recolored with six gradient steps and the five busiest days outlined" width="80%" />
+
+### Settings panel
 
 The userscript adds a **More gradient steps** panel on the calendar. The steps slider sets how many colors to use. The outline slider sets how many of the busiest days to highlight, from 3 to 5.
 
-![Userscript settings panel with the steps slider at 6, the outline slider at 5, and the busiest days outlined](docs/newalexandria-settings-panel.png)
+<img src="docs/newalexandria-settings-panel.png" alt="Userscript settings panel with the steps slider at 6, the outline slider at 5, and the busiest days outlined" width="80%" />
 
-Rainbow spreads twelve steps from violet through red. Green, yellow, red does the same with three stops. Both keep the busiest days outlined.
+### Full rainbow spectrum
 
-![NewAlexandria’s profile recolored with the Rainbow preset and twelve gradient steps](docs/newalexandria-rainbow-spectrum.png)
+Rainbow spreads twelve steps from violet through red. The busiest days stay outlined.
 
-![Userscript settings panel with the Rainbow preset and the steps slider at 12](docs/newalexandria-rainbow-settings.png)
+<img src="docs/newalexandria-rainbow-spectrum.png" alt="NewAlexandria’s profile recolored with the Rainbow preset and twelve gradient steps" width="80%" />
 
-![NewAlexandria’s profile recolored with the Green, yellow, red preset and twelve gradient steps](docs/newalexandria-heat-spectrum.png)
+<img src="docs/newalexandria-rainbow-settings.png" alt="Userscript settings panel with the Rainbow preset and the steps slider at 12" width="80%" />
 
-![Userscript settings panel with the Green, yellow, red preset and the steps slider at 12](docs/newalexandria-heat-settings.png)
+### Green, yellow, red spectrum
+
+Green, yellow, red spreads twelve steps across those three stops. The busiest days stay outlined.
+
+<img src="docs/newalexandria-heat-spectrum.png" alt="NewAlexandria’s profile recolored with the Green, yellow, red preset and twelve gradient steps" width="80%" />
+
+<img src="docs/newalexandria-heat-settings.png" alt="Userscript settings panel with the Green, yellow, red preset and the steps slider at 12" width="80%" />
+
+### Extension popup
 
 The Chrome and Firefox plugin uses the same settings in its popup.
 
-![Extension popup with the steps slider at 6 and the outline-top-days slider at 5](docs/extension-popup.png)
+<img src="docs/extension-popup.png" alt="Extension popup with the steps slider at 6 and the outline-top-days slider at 5" width="320" />
 
-![Extension popup with the Rainbow preset and the steps slider at 12](docs/extension-popup-rainbow.png)
+<img src="docs/extension-popup-rainbow.png" alt="Extension popup with the Rainbow preset and the steps slider at 12" width="320" />
 
 ## What it does
 
