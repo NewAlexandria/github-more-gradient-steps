@@ -48,7 +48,7 @@ Green, yellow, red spreads twelve steps across those three stops. The busiest da
 
 ### Extension popup
 
-The Chrome and Firefox plugin uses the same settings in its popup.
+The Chrome, Firefox, and Safari plugin uses the same settings in its popup.
 
 <img src="docs/extension-popup.png" alt="Extension popup with the steps slider at 6 and the outline-top-days slider at 5" width="320" />
 
@@ -70,24 +70,36 @@ The Chrome and Firefox plugin uses the same settings in its popup.
 2. Open the [userscript](https://raw.githubusercontent.com/NewAlexandria/github-more-gradient-steps/main/userscript/github-more-gradient-steps.user.js) and install it. The same file is in [`userscript/github-more-gradient-steps.user.js`](userscript/github-more-gradient-steps.user.js).
 3. Open any GitHub profile. Use the **More gradient steps** panel on the calendar to change the step count, how many peak days are outlined, the scale, and the colors.
 
-## Chrome and Firefox plugin
+## Chrome, Firefox, and Safari plugin
 
 Download the packages from the [latest GitHub release](https://github.com/NewAlexandria/github-more-gradient-steps/releases/latest).
 
 **Chrome / Chromium**
 
-1. Download `github-more-gradient-steps-chrome-0.3.0.zip` and unzip it.
+1. Download `github-more-gradient-steps-chrome-0.4.0.zip` and unzip it.
 2. Open `chrome://extensions`.
 3. Enable Developer mode.
 4. Load unpacked, and select the unzipped folder. That folder contains `manifest.json`.
 
 **Firefox**
 
-1. Download `github-more-gradient-steps-firefox-0.3.0.xpi`.
+1. Download `github-more-gradient-steps-firefox-0.4.0.xpi`.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Load Temporary Add-on, and select the `.xpi` file.
 
 The Firefox package is unsigned. Release Firefox can load it temporarily. A permanent install needs a signed add-on, and this release does not include one.
+
+**Safari**
+
+The Safari package is an unsigned web extension. A Mac can load it for local testing without an Apple Developer account. Safari removes a temporary extension when Safari quits, or after 24 hours.
+
+1. Download `github-more-gradient-steps-safari-0.4.0.zip` and unzip it. The same files are in [`packages/safari`](packages/safari).
+2. In Safari, open Settings, select Advanced, and turn on **Show features for web developers**.
+3. Select the Developer tab and turn on **Allow unsigned extensions**.
+4. Click **Add Temporary Extension…**, and select the unzipped folder or [`packages/safari`](packages/safari). That folder contains `manifest.json`.
+5. Enable the extension, then allow it to read `github.com`.
+
+A permanent Safari install, and an App Store listing, need an Apple Developer account and an Xcode app wrapper. This release does not include that signed app.
 
 To build the packages from source:
 
@@ -96,9 +108,9 @@ npm install
 npm run package
 ```
 
-That writes the Chrome zip and Firefox xpi under `dist/`. `npm run build` still writes an unpacked extension to `dist/extension`.
+That writes the Chrome zip, Firefox xpi, and Safari zip under `dist/`. It also refreshes the committed Safari files in `packages/`. `npm run build` still writes an unpacked extension to `dist/extension`.
 
-Open the plugin popup to set the step count, how many peak days are outlined, the scale, preset, and spectrum. Settings sync through the browser.
+Open the plugin popup to set the step count, how many peak days are outlined, the scale, preset, and spectrum. Chrome and Firefox sync those settings through the browser. Safari keeps them on that Mac.
 
 Do not run the userscript and the plugin together.
 
