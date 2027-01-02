@@ -10,7 +10,7 @@ For version `X.Y.Z`, publish tag `vX.Y.Z` and attach:
 
 - `github-more-gradient-steps-chrome-X.Y.Z.zip` — Chrome and Chromium package. `manifest.json` is at the zip root. This package omits `browser_specific_settings`.
 - `github-more-gradient-steps-firefox-X.Y.Z.xpi` — Firefox package. Same extension files, with the gecko id `github-more-gradient-steps@newalexandria`.
-- `github-more-gradient-steps-safari-X.Y.Z.zip` — Safari package. Same extension files, with `browser_specific_settings.safari.strict_min_version` set to `16.4`. The unpacked copy is also committed under `packages/safari`.
+- `github-more-gradient-steps-safari-X.Y.Z.zip` — Safari package. Same extension files, with `browser_specific_settings.safari.strict_min_version` set to `16.4`. The unpacked copy is also committed under `packages/safari`. The Chrome zip, Firefox xpi, and Safari zip for the current version are committed under `packages/` so a pull request can be installed before the GitHub Release.
 
 The Firefox package is unsigned. Release Firefox can load an unsigned add-on temporarily. A permanent Firefox install needs a signed add-on from addons.mozilla.org. The Safari package is also unsigned. Safari can load it temporarily with **Allow unsigned extensions**. A permanent Safari install needs an Apple Developer account and an Xcode app. This repository’s GitHub release does not sign or submit a store listing.
 
