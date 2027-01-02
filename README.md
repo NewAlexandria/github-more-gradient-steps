@@ -4,7 +4,7 @@
 
 GitHub still paints the contribution calendar with **five colors**. In the age of AI, a single day can land **400+ commits**. GitHub’s top shade then swallows the rest of the year: ordinary busy days and outlier days look the same, and most of the calendar collapses into one or two greens.
 
-**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **six contribution colors** plus the empty-day color, on a log scale. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen. Rainbow and Green, yellow, red use more than two color stops, so a larger step count stays easier to tell apart.
+**More gradient steps** recolors the graph in your browser from the real daily counts. The default is **six contribution colors** plus the empty-day color, on a log scale. You can set any step count from 2 to 32, and the spectrum rebuilds from the calendar on screen. Rainbow, Green, yellow, red, and Red, white, blue use more than two color stops, so a larger step count stays easier to tell apart. Custom can use two colors or three.
 
 This changes the graph you see. Other people still see GitHub’s five-color calendar unless they install the script or plugin.
 
@@ -59,7 +59,7 @@ The Chrome, Firefox, and Safari plugin uses the same settings in its popup.
 - Reads each day’s contribution count from GitHub’s tooltip (`7 contributions on March 8th.`, `No contributions on …`).
 - Buckets those counts into the number of steps you choose.
 - Defaults to a **log scale**, so a 411-contribution day does not flatten a 20-contribution day into the same color.
-- Interpolates a spectrum in OKLCH across the preset’s color stops. Rainbow uses seven stops, and Green, yellow, red uses three.
+- Interpolates a spectrum in OKLCH across the preset’s color stops. Rainbow uses seven stops. Green, yellow, red and Red, white, blue use three.
 - Rebuilds the Less / More legend to match the new step count.
 - Outlines the busiest days in the year on screen. A slider sets that count from 3 to 5.
 - Recolors every GitHub profile calendar you open, and follows year switches.
@@ -76,14 +76,14 @@ Download the packages from the [latest GitHub release](https://github.com/NewAle
 
 **Chrome / Chromium**
 
-1. Download `github-more-gradient-steps-chrome-0.4.0.zip` and unzip it.
+1. Download `github-more-gradient-steps-chrome-0.5.0.zip` and unzip it.
 2. Open `chrome://extensions`.
 3. Enable Developer mode.
 4. Load unpacked, and select the unzipped folder. That folder contains `manifest.json`.
 
 **Firefox**
 
-1. Download `github-more-gradient-steps-firefox-0.4.0.xpi`.
+1. Download `github-more-gradient-steps-firefox-0.5.0.xpi`.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Load Temporary Add-on, and select the `.xpi` file.
 
@@ -93,7 +93,7 @@ The Firefox package is unsigned. Release Firefox can load it temporarily. A perm
 
 The Safari package is an unsigned web extension. A Mac can load it for local testing without an Apple Developer account. Safari removes a temporary extension when Safari quits, or after 24 hours.
 
-1. Download `github-more-gradient-steps-safari-0.4.0.zip` and unzip it. The same files are in [`packages/safari`](packages/safari).
+1. Download `github-more-gradient-steps-safari-0.5.0.zip` and unzip it. The same files are in [`packages/safari`](packages/safari).
 2. In Safari, open Settings, select Advanced, and turn on **Show features for web developers**.
 3. Select the Developer tab and turn on **Allow unsigned extensions**.
 4. Click **Add Temporary Extension…**, and select the unzipped folder or [`packages/safari`](packages/safari). That folder contains `manifest.json`.
@@ -123,8 +123,8 @@ Release steps are in [RELEASING.md](RELEASING.md).
 | Steps | 6 | Contribution colors, not counting empty days. Range 2–32. |
 | Scale | log | Also linear and quantile. |
 | Outline top days | 5 | Slider for how many of the busiest days in the year on screen are outlined. Range 3–5. Ties at the cutoff are included. The outline is black on a light theme and white on a dark theme. |
-| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are two-stop spectra. Rainbow uses seven stops, and Green, yellow, red uses three. |
-| Low / high | from the preset | Used when the preset is Custom. Custom stays a two-color low and high pair. |
+| Preset | GitHub green | Adapts to GitHub light and dark themes. Ocean, ember, and violet are two-stop spectra. Rainbow uses seven stops. Green, yellow, red and Red, white, blue use three. |
+| Custom colors | two colors | Used when the preset is Custom. Choose two colors or three. Three colors adds a middle stop between Low and High. |
 
 ## Prior art
 

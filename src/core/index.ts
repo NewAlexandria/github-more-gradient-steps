@@ -1,6 +1,6 @@
 export { applyGradient, readDayCounts, restoreGradient } from './apply'
 export { parseCount } from './parse'
-export { buildPalette, spectrumFor } from './palette'
+export { buildPalette, spectrumFor, type CustomSpectrum } from './palette'
 export { startRuntime } from './runtime'
 export { bucketForCount, clampSteps } from './scale'
 export { clampTopDays, DEFAULT_SETTINGS, normalizeSettings, SETTINGS_KEY, type Settings } from './settings'

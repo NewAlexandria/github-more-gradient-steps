@@ -50,7 +50,7 @@ async function saveSettings(settings: Settings): Promise<void> {
 
 function paintPreview(settings: Settings): void {
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  const spectrum = spectrumFor(settings.preset, dark, settings.low, settings.high)
+  const spectrum = spectrumFor(settings.preset, dark, settings)
   renderPreview(preview, [spectrum.empty, ...buildPalette(settings.steps, spectrum.stops)])
 }
 
