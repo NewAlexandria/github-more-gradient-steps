@@ -43,7 +43,7 @@ export function applyGradient(settings: Settings, root: ParentNode = document): 
   const counts = painted.map((day) => day.count)
   const maxCount = Math.max(0, ...counts)
   const positiveCounts = counts.filter((count) => count > 0)
-  const spectrum = spectrumFor(settings.preset, isDarkTheme(root), settings.low, settings.high)
+  const spectrum = spectrumFor(settings.preset, isDarkTheme(root), settings)
   const palette = buildPalette(settings.steps, spectrum.stops)
   const high = spectrum.stops[spectrum.stops.length - 1] ?? spectrum.empty
 

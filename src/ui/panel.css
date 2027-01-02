@@ -70,6 +70,11 @@
   gap: 8px;
 }
 
+.mgs-custom {
+  display: grid;
+  gap: 8px;
+}
+
 .mgs-row[hidden],
 .mgs-form [hidden] {
   display: none !important;

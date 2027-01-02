@@ -33,12 +33,22 @@
             <option value="violet">Violet</option>
             <option value="rainbow">Rainbow</option>
             <option value="heat">Green, yellow, red</option>
+            <option value="rwb">Red, white, blue</option>
             <option value="custom">Custom</option>
           </select>
         </label>
-        <div class="mgs-row" data-custom-colors hidden>
-          <label>Low <input type="color" name="low" /></label>
-          <label>High <input type="color" name="high" /></label>
+        <div class="mgs-custom" data-custom-colors hidden>
+          <label>Custom colors
+            <select name="customStops">
+              <option value="2">Two colors</option>
+              <option value="3">Three colors</option>
+            </select>
+          </label>
+          <div class="mgs-row">
+            <label>Low <input type="color" name="low" /></label>
+            <label data-custom-mid hidden>Mid <input type="color" name="mid" /></label>
+            <label>High <input type="color" name="high" /></label>
+          </div>
         </div>
         <div class="mgs-preview" data-preview aria-label="Current spectrum"></div>
       </form>

@@ -1,4 +1,13 @@
-export type PresetId = 'github' | 'ocean' | 'ember' | 'violet' | 'rainbow' | 'heat' | 'custom'
+export type PresetId = 'github' | 'ocean' | 'ember' | 'violet' | 'rainbow' | 'heat' | 'rwb' | 'custom'
+
+export type CustomStopCount = 2 | 3
+
+export interface CustomSpectrum {
+  low: string
+  mid: string
+  high: string
+  customStops: CustomStopCount
+}
 
 export interface Spectrum {
   empty: string
@@ -14,7 +23,12 @@ export function isPresetId(value: unknown): value is PresetId {
     || value === 'violet'
     || value === 'rainbow'
     || value === 'heat'
+    || value === 'rwb'
     || value === 'custom'
+}
+
+export function isCustomStopCount(value: unknown): value is CustomStopCount {
+  return value === 2 || value === 3
 }
 
 export function normalizeHex(value: string, fallback: string): string {
@@ -26,17 +40,19 @@ export function normalizeHex(value: string, fallback: string): string {
   return `#${hex.toLowerCase()}`
 }
 
-export function spectrumFor(preset: PresetId, dark: boolean, customLow: string, customHigh: string): Spectrum {
+export function spectrumFor(preset: PresetId, dark: boolean, custom: CustomSpectrum): Spectrum {
   const empty = dark ? '#151b23' : '#eff2f5'
 
   if (preset === 'custom') {
-    return {
-      empty,
-      stops: [
-        normalizeHex(customLow, dark ? '#033a16' : '#aceebb'),
-        normalizeHex(customHigh, dark ? '#56d364' : '#116329'),
-      ],
+    const low = normalizeHex(custom.low, dark ? '#033a16' : '#aceebb')
+    const high = normalizeHex(custom.high, dark ? '#56d364' : '#116329')
+    if (custom.customStops === 3) {
+      return {
+        empty,
+        stops: [low, normalizeHex(custom.mid, '#ffffff'), high],
+      }
     }
+    return { empty, stops: [low, high] }
   }
 
   if (preset === 'ocean') {
@@ -67,6 +83,12 @@ export function spectrumFor(preset: PresetId, dark: boolean, customLow: string, 
     return dark
       ? { empty, stops: ['#56d364', '#f5d76e', '#ff8b82'] }
       : { empty, stops: ['#3fb950', '#f0c000', '#f85149'] }
+  }
+
+  if (preset === 'rwb') {
+    return dark
+      ? { empty, stops: ['#ff8b82', '#ffffff', '#79c0ff'] }
+      : { empty, stops: ['#f85149', '#ffffff', '#0550ae'] }
   }
 
   return dark
@@ -111,7 +133,7 @@ export function buildPalette(steps: number, stops: string[]): string[] {
     palette.push(oklchToHex({
       l: lerp(start.l, end.l, t),
       c: lerp(start.c, end.c, t),
-      h: lerpHue(start.h, end.h, t),
+      h: interpolateHue(start, end, t),
     }))
   }
   return palette
@@ -132,6 +154,14 @@ function lerpHue(a: number, b: number, t: number): number {
   if (delta > 180) delta -= 360
   if (delta < -180) delta += 360
   return (a + delta * t + 360) % 360
+}
+
+const NEUTRAL_CHROMA = 0.02
+
+function interpolateHue(start: Oklch, end: Oklch, t: number): number {
+  if (start.c < NEUTRAL_CHROMA) return end.h
+  if (end.c < NEUTRAL_CHROMA) return start.h
+  return lerpHue(start.h, end.h, t)
 }
 
 function hexToRgb(hex: string): [number, number, number] {
